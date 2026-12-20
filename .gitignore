@@ -4,3 +4,4 @@ __pycache__/
 .venv/
 sessions/
 *.mp4
+evaluacion_carrito.json

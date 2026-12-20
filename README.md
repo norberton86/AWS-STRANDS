@@ -13,6 +13,7 @@ Serie práctica en español para construir un asistente comercial con [Strands A
 | 5 | `capitulo5.py` | Context Engineering y plugins de steering |
 | 6 | `capitulo6.py` | Sesiones, memoria y streaming: servicio FastAPI compatible con AgentCore Runtime |
 | 7 | `capitulo7.py` | Evals: evaluadores deterministas y LLM como juez |
+| 8 | `capitulo8.py` | Middleware: envolver las llamadas al modelo y a las tools (medición, caché) |
 
 ## Estructura
 
@@ -31,7 +32,6 @@ Serie práctica en español para construir un asistente comercial con [Strands A
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-pip install strands-agents-evals   # solo para el capítulo 7
 ```
 
 ## Proveedor de modelo
@@ -49,7 +49,7 @@ Se elige con la variable `MODEL_PROVIDER` (por defecto `ollama`). Valores: `olla
 
 ## Ejecución
 
-Capítulos 1 a 5 y 7:
+Capítulos 1 a 5, 7 y 8:
 
 ```powershell
 python capituloN.py
