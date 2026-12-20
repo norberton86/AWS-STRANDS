@@ -39,6 +39,7 @@ def tarea_carrito():
         tools=[agregar_producto, aplicar_descuento],
         state={"carrito": [], "total": 0.0, "descuento_aplicado": False},
         callback_handler=None,
+        context_manager="auto",
     )
 
 
@@ -59,6 +60,7 @@ casos = [
 ]
 
 # 3. Evaluadores: uno determinista y dos con LLM como juez
+# (estan a cargo de determinar si los casos se ejecutan correctamente según la trayectoria y la salida esperada)
 juez = ModelFactory.create()
 
 evaluadores = [
@@ -86,6 +88,12 @@ informe = experimento.run_evaluations(tarea_carrito)
 
 informe.display()
 
-# 5. Guardar el experimento para compararlo o reutilizarlo después
+# display() muestra las filas colapsadas ("..."); aquí se imprime el motivo completo
+for caso, puntaje, motivo in zip(informe.cases, informe.scores, informe.reasons):
+    print(f"\n[{caso['name']} / {caso.get('evaluator')}] puntaje={puntaje:.2f}\n{motivo}")
+
+# 5. Guardar el experimento (casos y evaluadores) y el informe (puntajes y motivos)
 experimento.to_file("evaluacion_carrito")
+informe.to_file("informe_carrito")
 print("\nExperimento guardado en ./evaluacion_carrito.json")
+print("Informe guardado en ./informe_carrito.json")

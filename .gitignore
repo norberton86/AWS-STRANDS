@@ -5,3 +5,4 @@ __pycache__/
 sessions/
 *.mp4
 evaluacion_carrito.json
+informe_carrito.json
