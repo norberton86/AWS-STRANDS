@@ -1,0 +1,8 @@
+{
+  "interrupt_responses": [
+    {
+      "interrupt_id": "v1:tool_call:tooluse_4c1b87ff00e248c9b94e4b9e:622869d5-b95b-5888-99f5-fa7477f5ab9b",
+      "response": "si"
+    }
+  ]
+}

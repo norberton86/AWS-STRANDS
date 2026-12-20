@@ -1,0 +1,5 @@
+strands-agents[ollama,openai,gemini,anthropic]
+strands-agents-tools
+mcp
+fastapi
+uvicorn[standard]
