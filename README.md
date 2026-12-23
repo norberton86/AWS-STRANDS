@@ -14,6 +14,7 @@ Serie práctica en español para construir un asistente comercial con [Strands A
 | 6 | `capitulo6.py` | Sesiones, memoria y streaming: servicio FastAPI compatible con AgentCore Runtime |
 | 7 | `capitulo7.py` | [Evals: evaluar las respuestas y el uso de herramientas del agente](#capítulo-7-evals) |
 | 8 | `capitulo8.py` | [Orquestación: Agent as a Tool](#capítulo-8-orquestación-con-agent-as-a-tool) |
+| 9 | `capitulo9.py` | [Orquestación secuencial con Graph](#capítulo-9-orquestación-secuencial-con-graph) |
 
 ## Estructura
 
@@ -108,6 +109,18 @@ python capitulo8.py
 ```
 
 El script imprime las llamadas a especialistas en el orden en que aparecen en los mensajes del orquestador y luego muestra la respuesta final.
+
+### Capítulo 9: Orquestación secuencial con Graph
+
+El asistente comercial cotiza dos unidades de `PRO-10` con IVA. Con `GraphBuilder`, las aristas fijan el orden del flujo: **`precios` → `impuestos` → `cotizacion`**. A diferencia del capítulo 8, no hay un agente que decida a quién llamar: el grafo ejecuta cada etapa cuando termina su predecesora.
+
+`precios` consulta el precio unitario y calcula el subtotal. `impuestos` usa ese subtotal para calcular el IVA y pasa ambos importes a `cotizacion`, que redacta la respuesta final. Los dos primeros nodos generan JSON validado por Pydantic mediante `structured_output_model`, con los esquemas `Subtotal` e `Impuesto`.
+
+```powershell
+python capitulo9.py
+```
+
+El script imprime el recorrido real del grafo (`execution_order`), las salidas estructuradas intermedias y la cotización final.
 
 ## Documentación
 
