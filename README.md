@@ -12,8 +12,8 @@ Serie práctica en español para construir un asistente comercial con [Strands A
 | 4 | `capitulo4.py` | Interrupciones (human-in-the-loop) |
 | 5 | `capitulo5.py` | Context Engineering y plugins de steering |
 | 6 | `capitulo6.py` | Sesiones, memoria y streaming: servicio FastAPI compatible con AgentCore Runtime |
-| 7 | `capitulo7.py` | Evals: evaluadores deterministas y LLM como juez |
-| 8 | `capitulo8.py` | Middleware: envolver las llamadas al modelo y a las tools (medición, caché) |
+| 7 | `capitulo7.py` | [Evals: evaluar las respuestas y el uso de herramientas del agente](#capítulo-7-evals) |
+| 8 | `capitulo8.py` | [Orquestación: Agent as a Tool](#capítulo-8-orquestación-con-agent-as-a-tool) |
 
 ## Estructura
 
@@ -49,7 +49,7 @@ Se elige con la variable `MODEL_PROVIDER` (por defecto `ollama`). Valores: `olla
 
 ## Ejecución
 
-Capítulos 1 a 5, 7 y 8:
+Capítulos 1 a 5 y 7 a 11:
 
 ```powershell
 python capituloN.py
@@ -84,6 +84,30 @@ curl.exe -N -X POST http://localhost:8080/invocations `
 ```
 
 Las sesiones se guardan en `./sessions/` (configurable con `SESSIONS_DIR`).
+
+### Capítulo 7: Evals
+
+Evalúa el asistente de compras con Strands Evals antes de publicarlo. El experimento crea un agente nuevo para cada caso y compara qué responde y qué herramientas llama cuando el carrito supera los 50 € (aplica un 10 % de descuento) y cuando queda por debajo (no aplica descuento).
+
+`ToolCalled` verifica sin usar un LLM que el agente llamó a `agregar_producto`. Dos evaluadores usan un LLM como juez: `OutputEvaluator` comprueba el total y el descuento en la respuesta, y `TrajectoryEvaluator` compara las llamadas a herramientas con la secuencia esperada.
+
+```powershell
+python capitulo7.py
+```
+
+El script muestra las puntuaciones y sus motivos. También genera `evaluacion_carrito.json` con la definición del experimento e `informe_carrito.json` con los resultados.
+
+### Capítulo 8: Orquestación con Agent as a Tool
+
+El asistente comercial cotiza dos unidades de `PRO-10` con IVA. El agente orquestador conserva el control del flujo principal: llama al especialista de precios, calcula el subtotal y se lo pasa al especialista de impuestos. Con ambos resultados, responde al cliente con el subtotal, el IVA y el total.
+
+Los especialistas se exponen como herramientas con `@tool` (`consultar_precios` y `consultar_impuestos`). Devuelven JSON validado por Pydantic mediante `structured_output_model`, con los esquemas `Precio` e `Impuesto` definidos en `esquema_orchestation.py`.
+
+```powershell
+python capitulo8.py
+```
+
+El script imprime las llamadas a especialistas en el orden en que aparecen en los mensajes del orquestador y luego muestra la respuesta final.
 
 ## Documentación
 
