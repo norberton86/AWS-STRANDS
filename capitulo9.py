@@ -58,6 +58,8 @@ builder.add_node(impuestos, "impuestos")
 builder.add_node(cotizacion, "cotizacion")
 builder.add_edge("precios", "impuestos")
 builder.add_edge("impuestos", "cotizacion")
+# Opcional: el grafo detecta que "precios" no tiene dependencias.
+# builder.set_entry_point("precios")
 builder.set_execution_timeout(300) # 5 minutos
 grafo = builder.build()
 
