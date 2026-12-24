@@ -15,6 +15,7 @@ Serie práctica en español para construir un asistente comercial con [Strands A
 | 7 | `capitulo7.py` | [Evals: evaluar las respuestas y el uso de herramientas del agente](#capítulo-7-evals) |
 | 8 | `capitulo8.py` | [Orquestación: Agent as a Tool](#capítulo-8-orquestación-con-agent-as-a-tool) |
 | 9 | `capitulo9.py` | [Orquestación secuencial con Graph](#capítulo-9-orquestación-secuencial-con-graph) |
+| 10 | `capitulo10.py` | [Orquestación en paralelo con Graph](#capítulo-10-orquestación-en-paralelo-con-graph) |
 
 ## Estructura
 
@@ -50,7 +51,7 @@ Se elige con la variable `MODEL_PROVIDER` (por defecto `ollama`). Valores: `olla
 
 ## Ejecución
 
-Capítulos 1 a 5 y 7 a 11:
+Capítulos 1 a 5 y 7 a 10:
 
 ```powershell
 python capituloN.py
@@ -121,6 +122,18 @@ python capitulo9.py
 ```
 
 El script imprime el recorrido real del grafo (`execution_order`), las salidas estructuradas intermedias y la cotización final.
+
+### Capítulo 10: Orquestación en paralelo con Graph
+
+El asistente comercial consulta el precio y la disponibilidad de `PRO-10`. Con `GraphBuilder`, los nodos `precios` y `stock` se ejecutan en paralelo porque no dependen entre sí. Las dos aristas hacia `resumen` hacen que ese nodo solo empiece cuando ambos hayan terminado, sin importar en qué orden.
+
+`precios` y `stock` devuelven JSON validado por Pydantic mediante `structured_output_model`, con los esquemas `Precio` y `Stock`. El nodo `resumen` combina los dos resultados en una sola respuesta.
+
+```powershell
+python capitulo10.py
+```
+
+El script imprime el orden de finalización (`execution_order`), las salidas estructuradas, el resumen y el tiempo total de ejecución en milisegundos.
 
 ## Documentación
 
