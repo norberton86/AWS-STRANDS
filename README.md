@@ -16,6 +16,7 @@ Serie práctica en español para construir un asistente comercial con [Strands A
 | 8 | `capitulo8.py` | [Orquestación: Agent as a Tool](#capítulo-8-orquestación-con-agent-as-a-tool) |
 | 9 | `capitulo9.py` | [Orquestación secuencial con Graph](#capítulo-9-orquestación-secuencial-con-graph) |
 | 10 | `capitulo10.py` | [Orquestación en paralelo con Graph](#capítulo-10-orquestación-en-paralelo-con-graph) |
+| 11 | `capitulo11.py` | [Orquestación colaborativa con Swarm](#capítulo-11-orquestación-colaborativa-con-swarm) |
 
 ## Estructura
 
@@ -51,7 +52,7 @@ Se elige con la variable `MODEL_PROVIDER` (por defecto `ollama`). Valores: `olla
 
 ## Ejecución
 
-Capítulos 1 a 5 y 7 a 10:
+Capítulos 1 a 5 y 7 a 11:
 
 ```powershell
 python capituloN.py
@@ -134,6 +135,18 @@ python capitulo10.py
 ```
 
 El script imprime el orden de finalización (`execution_order`), las salidas estructuradas, el resumen y el tiempo total de ejecución en milisegundos.
+
+### Capítulo 11: Orquestación colaborativa con Swarm
+
+El asistente comercial atiende dos consultas sobre `PRO-10`. Con `Swarm`, los agentes `ventas` y `facturacion` se pasan el control entre sí sin un flujo fijo: cada uno decide si responde o si cede la tarea. Si el cliente solo pide el precio unitario, responde `ventas`. Si pide el total con IVA, `ventas` calcula el subtotal, se lo cede a `facturacion` junto con el `monto`, y `facturacion` aplica el IVA.
+
+`facturacion` devuelve JSON validado por Pydantic mediante `structured_output_model`, con el esquema `Factura`. El Swarm limita la ejecución con `max_handoffs`, `max_iterations` y `execution_timeout`, para cortar bucles de handoffs o modelos que se cuelguen.
+
+```powershell
+python capitulo11.py
+```
+
+El script imprime el recorrido de agentes (`node_history`) y la respuesta final de cada consulta.
 
 ## Documentación
 
