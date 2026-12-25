@@ -22,3 +22,9 @@ class Subtotal(BaseModel):
 class Impuesto(BaseModel):
     monto: float = Field(description="Base sobre la que se calculó el IVA, en euros")
     iva: float = Field(description="Importe del IVA, en euros")
+
+
+class Factura(BaseModel):
+    subtotal: float = Field(description="Importe sin IVA, en euros")
+    iva: float = Field(description="Importe del IVA, en euros")
+    total: float = Field(description="Subtotal más IVA, en euros")
